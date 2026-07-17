@@ -1,0 +1,43 @@
+{
+  "id": "core-operations",
+  "version": "1.0.0",
+  "schema_version": "1.0",
+  "operations": [
+    {
+      "id": "annotation",
+      "name": "Annotation",
+      "required_fields": [
+        "content"
+      ]
+    },
+    {
+      "id": "display_control",
+      "name": "Display Control",
+      "required_fields": [
+        "display",
+        "screen",
+        "control"
+      ]
+    },
+    {
+      "id": "fixed_wait",
+      "name": "Fixed Wait",
+      "required_fields": [
+        "duration_ms"
+      ],
+      "optional_fields": [
+        "reason"
+      ]
+    },
+    {
+      "id": "display_assertion",
+      "name": "Display Assertion",
+      "required_fields": [
+        "display",
+        "element",
+        "operator",
+        "expected"
+      ]
+    }
+  ]
+}

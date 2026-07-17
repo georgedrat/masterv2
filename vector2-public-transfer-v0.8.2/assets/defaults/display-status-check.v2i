@@ -1,0 +1,109 @@
+vector_intent_version: 0
+
+card card-test-definition test_definition:
+  name: "Display Status Cycle Check"
+  platform: "demojet@1.1.0"
+  purpose: """
+  Prove bounded multi-display state, knowledge classifications,
+  cross-display effects, partial platform models, and downstream validation.
+  """
+  initial_state display.alpha:
+    screen: "main"
+    knowledge: "assumed"
+  initial_state display.beta:
+    screen: "overview"
+    knowledge: "verified"
+  initial_state display.gamma:
+    screen: "normal"
+    knowledge: "known"
+
+card card-open-status display_interaction:
+  name: "Open Status Page"
+  operation op-open-status display_control:
+    role: "primary_action"
+    display: "display.alpha"
+    screen: "main"
+    control: "R1"
+  operation op-wait-status fixed_wait:
+    role: "after_action"
+    duration_ms: 2000
+    reason: "Allow the page and cross-display effects to stabilize."
+  operation op-assert-status display_assertion:
+    role: "expected_transition"
+    display: "display.alpha"
+    element: "page_title"
+    operator: "equals"
+    expected: "STATUS"
+  operation op-assert-beta display_assertion:
+    role: "consequence"
+    display: "display.beta"
+    element: "mode_value"
+    operator: "equals"
+    expected: "ACTIVE"
+  operation op-assert-gamma display_assertion:
+    role: "consequence"
+    display: "display.gamma"
+    element: "warning_indicator"
+    operator: "equals"
+    expected: "PRESENT"
+  annotation ann-open-status:
+    scope: "card"
+    target: "card-open-status"
+    content: """
+    R1 changes Display Alpha and has configured consequences on Display Beta
+    and passive Display Gamma. Display Delta remains explicitly unknown.
+    """
+
+card card-open-details display_interaction:
+  name: "Open Status Details"
+  operation op-open-details display_control:
+    role: "primary_action"
+    display: "display.alpha"
+    screen: "status"
+    control: "R2"
+  operation op-wait-details fixed_wait:
+    role: "after_action"
+    duration_ms: 750
+    reason: "Allow the Details Page to stabilize."
+  operation op-assert-details display_assertion:
+    role: "expected_transition"
+    display: "display.alpha"
+    element: "page_title"
+    operator: "equals"
+    expected: "DETAILS"
+  annotation ann-open-details:
+    scope: "card"
+    target: "card-open-details"
+    content: """
+    This card requires the Status Page produced by the preceding card.
+    Changing the earlier transition must invalidate this card immediately.
+    """
+
+card card-return-status display_interaction:
+  name: "Return to Status Page"
+  operation op-return-status display_control:
+    role: "primary_action"
+    display: "display.alpha"
+    screen: "details"
+    control: "B5"
+  operation op-assert-return-status display_assertion:
+    role: "expected_transition"
+    display: "display.alpha"
+    element: "page_title"
+    operator: "equals"
+    expected: "STATUS"
+
+card card-return-main display_interaction:
+  name: "Return to Main Page"
+  operation op-return-main display_control:
+    role: "primary_action"
+    display: "display.alpha"
+    screen: "status"
+    control: "B5"
+  operation op-assert-return-main display_assertion:
+    role: "expected_transition"
+    display: "display.alpha"
+    element: "page_title"
+    operator: "equals"
+    expected: "MAIN"
+

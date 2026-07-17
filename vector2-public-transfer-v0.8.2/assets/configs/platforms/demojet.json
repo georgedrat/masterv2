@@ -1,0 +1,444 @@
+{
+  "id": "demojet",
+  "version": "1.1.0",
+  "schema_version": "1.0",
+  "name": "DemoJet",
+  "layouts": {
+    "bezel20": {
+      "id": "bezel20",
+      "name": "Twenty-control bezel",
+      "controls": [
+        {
+          "id": "T1",
+          "edge": "top",
+          "order": 1
+        },
+        {
+          "id": "T2",
+          "edge": "top",
+          "order": 2
+        },
+        {
+          "id": "T3",
+          "edge": "top",
+          "order": 3
+        },
+        {
+          "id": "T4",
+          "edge": "top",
+          "order": 4
+        },
+        {
+          "id": "T5",
+          "edge": "top",
+          "order": 5
+        },
+        {
+          "id": "B1",
+          "edge": "bottom",
+          "order": 1
+        },
+        {
+          "id": "B2",
+          "edge": "bottom",
+          "order": 2
+        },
+        {
+          "id": "B3",
+          "edge": "bottom",
+          "order": 3
+        },
+        {
+          "id": "B4",
+          "edge": "bottom",
+          "order": 4
+        },
+        {
+          "id": "B5",
+          "edge": "bottom",
+          "order": 5
+        },
+        {
+          "id": "L1",
+          "edge": "left",
+          "order": 1
+        },
+        {
+          "id": "L2",
+          "edge": "left",
+          "order": 2
+        },
+        {
+          "id": "L3",
+          "edge": "left",
+          "order": 3
+        },
+        {
+          "id": "L4",
+          "edge": "left",
+          "order": 4
+        },
+        {
+          "id": "L5",
+          "edge": "left",
+          "order": 5
+        },
+        {
+          "id": "R1",
+          "edge": "right",
+          "order": 1
+        },
+        {
+          "id": "R2",
+          "edge": "right",
+          "order": 2
+        },
+        {
+          "id": "R3",
+          "edge": "right",
+          "order": 3
+        },
+        {
+          "id": "R4",
+          "edge": "right",
+          "order": 4
+        },
+        {
+          "id": "R5",
+          "edge": "right",
+          "order": 5
+        }
+      ]
+    },
+    "passive": {
+      "id": "passive",
+      "name": "Passive display",
+      "controls": []
+    }
+  },
+  "displays": [
+    {
+      "id": "display.alpha",
+      "name": "Display Alpha",
+      "layout": "bezel20",
+      "screens": [
+        {
+          "id": "main",
+          "name": "Main",
+          "title": "MAIN",
+          "controls": [
+            {
+              "id": "R1",
+              "label": "STATUS",
+              "semantic_action": "open_status",
+              "transition": "status",
+              "maturity": "approved",
+              "effects": [
+                {
+                  "display": "display.beta",
+                  "screen": "mode",
+                  "knowledge": "expected"
+                },
+                {
+                  "display": "display.gamma",
+                  "screen": "alert",
+                  "knowledge": "expected"
+                }
+              ]
+            },
+            {
+              "id": "R2",
+              "label": "CONFIG",
+              "semantic_action": "open_configuration",
+              "transition": "configuration",
+              "maturity": "approved"
+            },
+            {
+              "id": "B5",
+              "label": "HOME",
+              "semantic_action": "return_home",
+              "transition": "main",
+              "maturity": "approved"
+            }
+          ],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "MAIN",
+              "maturity": "approved"
+            }
+          ],
+          "maturity": "approved"
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "title": "STATUS",
+          "controls": [
+            {
+              "id": "B5",
+              "label": "RETURN",
+              "semantic_action": "return_home",
+              "transition": "main",
+              "maturity": "approved"
+            },
+            {
+              "id": "R2",
+              "label": "DETAILS",
+              "semantic_action": "open_details",
+              "transition": "details",
+              "maturity": "approved"
+            },
+            {
+              "id": "R3",
+              "label": "DIAG",
+              "semantic_action": "open_diagnostics",
+              "transition": "diagnostics",
+              "maturity": "partial"
+            }
+          ],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "STATUS",
+              "maturity": "approved"
+            },
+            {
+              "id": "status_message",
+              "name": "Status Message",
+              "kind": "text",
+              "value": "READY",
+              "maturity": "approved"
+            }
+          ],
+          "maturity": "approved"
+        },
+        {
+          "id": "configuration",
+          "name": "Configuration",
+          "title": "CONFIGURATION",
+          "controls": [
+            {
+              "id": "B5",
+              "label": "RETURN",
+              "semantic_action": "return_home",
+              "transition": "main",
+              "maturity": "approved"
+            }
+          ],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "CONFIGURATION",
+              "maturity": "approved"
+            }
+          ],
+          "maturity": "approved"
+        },
+        {
+          "id": "details",
+          "name": "Details",
+          "title": "DETAILS",
+          "controls": [
+            {
+              "id": "B5",
+              "label": "RETURN",
+              "semantic_action": "return_status",
+              "transition": "status",
+              "maturity": "approved"
+            }
+          ],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "DETAILS",
+              "maturity": "approved"
+            }
+          ],
+          "maturity": "approved"
+        },
+        {
+          "id": "diagnostics",
+          "name": "Diagnostics",
+          "title": "DIAGNOSTICS",
+          "maturity": "partial",
+          "controls": [
+            {
+              "id": "B5",
+              "label": "RETURN",
+              "semantic_action": "return_status",
+              "transition": "status",
+              "maturity": "reviewed"
+            },
+            {
+              "id": "T2",
+              "label": "UNRESOLVED",
+              "semantic_action": "open_unmodeled_detail",
+              "transition": "",
+              "maturity": "partial"
+            }
+          ],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "DIAGNOSTICS",
+              "maturity": "reviewed"
+            },
+            {
+              "id": "diagnostic_code",
+              "name": "Diagnostic Code",
+              "kind": "text",
+              "value": "UNMODELED",
+              "maturity": "partial"
+            }
+          ]
+        }
+      ],
+      "maturity": "approved"
+    },
+    {
+      "id": "display.beta",
+      "name": "Display Beta",
+      "layout": "bezel20",
+      "screens": [
+        {
+          "id": "overview",
+          "name": "Overview",
+          "title": "OVERVIEW",
+          "controls": [
+            {
+              "id": "R1",
+              "label": "MODE",
+              "semantic_action": "open_mode",
+              "transition": "mode",
+              "maturity": "approved"
+            }
+          ],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "OVERVIEW",
+              "maturity": "approved"
+            },
+            {
+              "id": "mode_value",
+              "name": "Mode Value",
+              "kind": "text",
+              "value": "ACTIVE",
+              "maturity": "approved"
+            }
+          ],
+          "maturity": "approved"
+        },
+        {
+          "id": "mode",
+          "name": "Mode",
+          "title": "MODE",
+          "controls": [
+            {
+              "id": "B5",
+              "label": "RETURN",
+              "semantic_action": "return_overview",
+              "transition": "overview",
+              "maturity": "approved"
+            }
+          ],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "MODE",
+              "maturity": "approved"
+            },
+            {
+              "id": "mode_value",
+              "name": "Mode Value",
+              "kind": "text",
+              "value": "ACTIVE",
+              "maturity": "approved"
+            }
+          ],
+          "maturity": "approved"
+        }
+      ],
+      "maturity": "approved"
+    },
+    {
+      "id": "display.gamma",
+      "name": "Passive Display Gamma",
+      "layout": "passive",
+      "screens": [
+        {
+          "id": "normal",
+          "name": "Normal",
+          "title": "NORMAL",
+          "controls": [],
+          "elements": [
+            {
+              "id": "warning_indicator",
+              "name": "Warning Indicator",
+              "kind": "indicator",
+              "value": "ABSENT",
+              "maturity": "approved"
+            }
+          ],
+          "maturity": "approved"
+        },
+        {
+          "id": "alert",
+          "name": "Alert",
+          "title": "ALERT",
+          "maturity": "reviewed",
+          "controls": [],
+          "elements": [
+            {
+              "id": "warning_indicator",
+              "name": "Warning Indicator",
+              "kind": "indicator",
+              "value": "PRESENT",
+              "maturity": "reviewed"
+            }
+          ]
+        }
+      ],
+      "maturity": "approved"
+    },
+    {
+      "id": "display.delta",
+      "name": "Auxiliary Display Delta",
+      "layout": "bezel20",
+      "maturity": "partial",
+      "screens": [
+        {
+          "id": "standby",
+          "name": "Standby",
+          "title": "STANDBY",
+          "maturity": "partial",
+          "controls": [],
+          "elements": [
+            {
+              "id": "page_title",
+              "name": "Page Title",
+              "kind": "text",
+              "value": "STANDBY",
+              "maturity": "partial"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

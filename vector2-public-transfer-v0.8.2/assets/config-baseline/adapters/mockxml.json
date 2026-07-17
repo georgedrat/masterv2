@@ -1,0 +1,391 @@
+{
+  "id": "mockxml",
+  "version": "1.3.0",
+  "schema_version": "1.0",
+  "name": "MockXML",
+  "capabilities": [
+    "annotation",
+    "display_control",
+    "fixed_wait",
+    "display_assertion",
+    "procedure_call"
+  ],
+  "document": {
+    "root_tag": "VECTOR_MOCK_PROCEDURE",
+    "field_order": [
+      "TEST_ID",
+      "TEST_NAME",
+      "PLATFORM",
+      "ADAPTER_PROFILE"
+    ],
+    "fields": [
+      {
+        "target": "TEST_ID",
+        "source": "test.id"
+      },
+      {
+        "target": "TEST_NAME",
+        "source": "test.name"
+      },
+      {
+        "target": "PLATFORM",
+        "source": "test.field.platform"
+      },
+      {
+        "target": "ADAPTER_PROFILE",
+        "source": "adapter.profile",
+        "default": "mockxml-default"
+      }
+    ]
+  },
+  "constructs": {
+    "interaction_container": {
+      "tag": "INTERACTION_CONTAINER",
+      "field_order": [
+        "CARD_ID",
+        "CARD_NAME"
+      ],
+      "content_order": [
+        "field:CARD_ID",
+        "field:CARD_NAME",
+        "slot:operations"
+      ]
+    },
+    "comment": {
+      "tag": "COMMENT",
+      "field_order": [
+        "TEXT"
+      ],
+      "content_order": [
+        "field:TEXT"
+      ]
+    },
+    "display_command": {
+      "tag": "DISPLAY_COMMAND",
+      "field_order": [
+        "DISPLAY_ID",
+        "SOURCE_SCREEN",
+        "CONTROL",
+        "SEMANTIC_ACTION",
+        "EXPECTED_SCREEN"
+      ],
+      "content_order": [
+        "field:DISPLAY_ID",
+        "field:SOURCE_SCREEN",
+        "field:CONTROL",
+        "field:SEMANTIC_ACTION",
+        "field:EXPECTED_SCREEN"
+      ]
+    },
+    "wait": {
+      "tag": "WAIT",
+      "field_order": [
+        "DURATION_MS",
+        "REASON"
+      ],
+      "content_order": [
+        "field:DURATION_MS",
+        "field:REASON"
+      ]
+    },
+    "display_assertion": {
+      "tag": "DISPLAY_ASSERTION",
+      "field_order": [
+        "DISPLAY_ID",
+        "ELEMENT",
+        "OPERATOR",
+        "EXPECTED"
+      ],
+      "content_order": [
+        "field:DISPLAY_ID",
+        "field:ELEMENT",
+        "field:OPERATOR",
+        "field:EXPECTED"
+      ]
+    },
+    "command_envelope": {
+      "tag": "COMMAND_ENVELOPE",
+      "field_order": [
+        "REPETITIONS",
+        "FILE_NAME_BASE_DIRECTORY"
+      ],
+      "content_order": [
+        "field:REPETITIONS",
+        "slot:command",
+        "field:FILE_NAME_BASE_DIRECTORY"
+      ]
+    },
+    "call_container": {
+      "tag": "PROCEDURE_CALL",
+      "field_order": [
+        "CALL_ID",
+        "PROCEDURE_ID",
+        "REVISION",
+        "INVOCATION_ID"
+      ],
+      "content_order": [
+        "field:CALL_ID",
+        "field:PROCEDURE_ID",
+        "field:REVISION",
+        "field:INVOCATION_ID",
+        "slot:cards"
+      ]
+    }
+  },
+  "operation_mappings": [
+    {
+      "operation_kind": "annotation",
+      "construct_type": "comment",
+      "fields": [
+        {
+          "target": "TEXT",
+          "source": "field.content"
+        }
+      ]
+    },
+    {
+      "operation_kind": "display_control",
+      "construct_type": "display_command",
+      "fields": [
+        {
+          "target": "DISPLAY_ID",
+          "source": "field.display"
+        },
+        {
+          "target": "SOURCE_SCREEN",
+          "source": "field.screen"
+        },
+        {
+          "target": "CONTROL",
+          "source": "field.control"
+        },
+        {
+          "target": "SEMANTIC_ACTION",
+          "source": "binding.semantic_action"
+        },
+        {
+          "target": "EXPECTED_SCREEN",
+          "source": "binding.transition"
+        }
+      ],
+      "wrapper_construct_type": "command_envelope",
+      "wrapper_fields": [
+        {
+          "target": "REPETITIONS",
+          "source": "adapter.repetitions",
+          "default": "1"
+        },
+        {
+          "target": "FILE_NAME_BASE_DIRECTORY",
+          "source": "adapter.output_directory",
+          "default": "C:/Vector/Mock"
+        }
+      ],
+      "child_slot": "command"
+    },
+    {
+      "operation_kind": "fixed_wait",
+      "construct_type": "wait",
+      "fields": [
+        {
+          "target": "DURATION_MS",
+          "source": "field.duration_ms"
+        },
+        {
+          "target": "REASON",
+          "source": "field.reason",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "operation_kind": "display_assertion",
+      "construct_type": "display_assertion",
+      "fields": [
+        {
+          "target": "DISPLAY_ID",
+          "source": "field.display"
+        },
+        {
+          "target": "ELEMENT",
+          "source": "field.element"
+        },
+        {
+          "target": "OPERATOR",
+          "source": "field.operator"
+        },
+        {
+          "target": "EXPECTED",
+          "source": "field.expected"
+        }
+      ]
+    }
+  ],
+  "results": {
+    "collection": "steps",
+    "id_field": "target_id",
+    "status_field": "tool_status",
+    "duration_field": "duration_ms",
+    "message_field": "message",
+    "status_map": {
+      "OK": "PASS",
+      "MISMATCH": "FAIL",
+      "NOT_EXECUTED": "NOT_RUN",
+      "TIME_LIMIT": "TIMEOUT",
+      "TOOL_ERROR": "ERROR",
+      "REVIEW_REQUIRED": "REVIEW"
+    }
+  },
+  "card_wrapper_mappings": {
+    "display_interaction": {
+      "construct_type": "interaction_container",
+      "fields": [
+        {
+          "target": "CARD_ID",
+          "source": "card.id"
+        },
+        {
+          "target": "CARD_NAME",
+          "source": "card.name"
+        }
+      ],
+      "default_slot": "operations"
+    },
+    "call": {
+      "construct_type": "call_container",
+      "fields": [
+        {
+          "target": "CALL_ID",
+          "source": "card.id"
+        },
+        {
+          "target": "PROCEDURE_ID",
+          "source": "card.field.procedure"
+        },
+        {
+          "target": "REVISION",
+          "source": "card.field.revision"
+        },
+        {
+          "target": "INVOCATION_ID",
+          "source": "card.field.invocation"
+        }
+      ],
+      "default_slot": "cards"
+    }
+  },
+  "fake_execution": {
+    "default_status": "OK",
+    "default_message": "Executor reported success.",
+    "duration_by_kind": {
+      "annotation": 20,
+      "display_control": 87,
+      "fixed_wait": 0,
+      "display_assertion": 125
+    },
+    "assertion_sequence": [
+      {
+        "status": "MISMATCH",
+        "message": "Expected destination verification did not match.",
+        "duration_ms": 125
+      }
+    ],
+    "assertion_stop_statuses": [
+      "MISMATCH"
+    ],
+    "blocked_assertion": {
+      "status": "NOT_EXECUTED",
+      "message": "Not executed after the preceding required assertion failed.",
+      "duration_ms": 0
+    },
+    "scenarios": {
+      "destination_failure": {
+        "default_status": "OK",
+        "default_message": "Executor reported success.",
+        "duration_by_kind": {
+          "annotation": 20,
+          "display_control": 87,
+          "fixed_wait": 0,
+          "display_assertion": 125
+        },
+        "assertion_sequence": [
+          {
+            "status": "MISMATCH",
+            "message": "Expected destination verification did not match.",
+            "duration_ms": 125
+          }
+        ],
+        "assertion_stop_statuses": [
+          "MISMATCH"
+        ],
+        "blocked_assertion": {
+          "status": "NOT_EXECUTED",
+          "message": "Not executed after the preceding required assertion failed.",
+          "duration_ms": 0
+        }
+      },
+      "all_pass": {
+        "default_status": "OK",
+        "default_message": "Executor reported success.",
+        "duration_by_kind": {
+          "annotation": 18,
+          "display_control": 82,
+          "fixed_wait": 0,
+          "display_assertion": 110
+        },
+        "assertion_sequence": [
+          {
+            "status": "OK",
+            "message": "Assertion matched expected value.",
+            "duration_ms": 110
+          },
+          {
+            "status": "OK",
+            "message": "Cross-display assertion matched expected value.",
+            "duration_ms": 95
+          }
+        ],
+        "assertion_stop_statuses": [
+          "MISMATCH",
+          "TIME_LIMIT",
+          "TOOL_ERROR"
+        ],
+        "blocked_assertion": {
+          "status": "NOT_EXECUTED",
+          "message": "Not executed after preceding blocking evidence.",
+          "duration_ms": 0
+        }
+      }
+    }
+  },
+  "external_results": {
+    "mock_trf_xml": {
+      "format": "xml",
+      "root_tag": "MOCK_TRF",
+      "summary_fields": {
+        "run_id": "RUN_ID",
+        "test_name": "TEST_NAME",
+        "status": "OVERALL_STATUS",
+        "started_at": "STARTED_AT",
+        "duration_ms": "DURATION_MS",
+        "message": "MESSAGE"
+      },
+      "step_collection": "STEPS/STEP",
+      "step_fields": {
+        "id": "ID",
+        "name": "NAME",
+        "status": "STATUS",
+        "duration_ms": "DURATION_MS",
+        "message": "MESSAGE"
+      },
+      "status_map": {
+        "OK": "PASS",
+        "MISMATCH": "FAIL",
+        "NOT_EXECUTED": "NOT_RUN",
+        "TIME_LIMIT": "TIMEOUT",
+        "TOOL_ERROR": "ERROR",
+        "REVIEW_REQUIRED": "REVIEW"
+      }
+    }
+  }
+}

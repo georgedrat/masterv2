@@ -1,0 +1,69 @@
+{
+  "id": "core-run-profiles",
+  "version": "1.1.0",
+  "schema_version": "1.0",
+  "run_profiles": [
+    {
+      "id": "mock-local-failure",
+      "name": "Mock Local \u00b7 Destination Failure",
+      "adapter_id": "mockxml",
+      "executor": "fake",
+      "fixture": "destination_failure",
+      "timeout_ms": 30000,
+      "artifact_filename": "generated-procedure.xml",
+      "description": "Produces a traced Vector run with an intentional destination assertion failure."
+    },
+    {
+      "id": "mock-local-pass",
+      "name": "Mock Local \u00b7 All Pass",
+      "adapter_id": "mockxml",
+      "executor": "fake",
+      "fixture": "all_pass",
+      "timeout_ms": 30000,
+      "artifact_filename": "generated-procedure.xml",
+      "description": "Produces a traced Vector run in which all configured assertions pass."
+    },
+    {
+      "id": "mock-legacy-all-pass",
+      "name": "Mock Legacy \u00b7 All Pass",
+      "adapter_id": "mocklegacy",
+      "executor": "fake",
+      "fixture": "all_pass",
+      "timeout_ms": 30000,
+      "artifact_filename": "legacy-generated.xml",
+      "environment": {
+        "VECTOR_MODE": "legacy-migration"
+      },
+      "description": "Execute imported or promoted legacy intent with all configured evidence passing."
+    },
+    {
+      "id": "mock-legacy-destination-failure",
+      "name": "Mock Legacy \u00b7 Destination Failure",
+      "adapter_id": "mocklegacy",
+      "executor": "fake",
+      "fixture": "destination_failure",
+      "timeout_ms": 30000,
+      "artifact_filename": "legacy-generated.xml",
+      "environment": {
+        "VECTOR_MODE": "legacy-migration"
+      },
+      "description": "Execute imported legacy intent with the first assertion failing."
+    }
+  ],
+  "discovery_profiles": [
+    {
+      "id": "mock-trf-inbox",
+      "name": "Mock TRF Inbox",
+      "adapter_id": "mockxml",
+      "roots": [
+        "trf-inbox"
+      ],
+      "patterns": [
+        "*.trf"
+      ],
+      "recursive": true,
+      "result_format": "mock_trf_xml",
+      "description": "Finds standalone TRF artifacts and reports physical evidence without claiming Vector semantic traceability."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "core-cards",
+  "version": "1.1.0",
+  "schema_version": "1.0",
+  "cards": [
+    {
+      "id": "test_definition",
+      "name": "Test Definition",
+      "allowed_operations": [],
+      "rollup": "none"
+    },
+    {
+      "id": "display_interaction",
+      "name": "Display Interaction",
+      "allowed_operations": [
+        "annotation",
+        "display_control",
+        "fixed_wait",
+        "display_assertion"
+      ],
+      "required_roles": [
+        "primary_action"
+      ],
+      "rollup": "worst_status",
+      "annotation_emission": "before_operations"
+    },
+    {
+      "id": "imported_atomic",
+      "name": "Imported Atomic",
+      "allowed_operations": [
+        "annotation",
+        "display_control",
+        "fixed_wait",
+        "display_assertion"
+      ],
+      "required_roles": [],
+      "rollup": "worst_status",
+      "annotation_emission": "none"
+    },
+    {
+      "id": "imported_composite",
+      "name": "Imported Composite",
+      "allowed_operations": [
+        "annotation",
+        "display_control",
+        "fixed_wait",
+        "display_assertion"
+      ],
+      "required_roles": [],
+      "rollup": "worst_status",
+      "annotation_emission": "none"
+    },
+    {
+      "id": "procedure_definition",
+      "name": "Procedure Definition",
+      "allowed_operations": [],
+      "rollup": "none"
+    },
+    {
+      "id": "call",
+      "name": "Call Procedure",
+      "allowed_operations": [],
+      "rollup": "worst_status"
+    }
+  ],
+  "status_precedence": [
+    "PASS",
+    "SKIPPED",
+    "NOT_RUN",
+    "REVIEW",
+    "UNKNOWN",
+    "FAIL",
+    "TIMEOUT",
+    "ERROR"
+  ]
+}

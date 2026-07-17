@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector 2 — Slice 008</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <div class="eyebrow">VECTOR 2 · SLICE 008</div>
+      <h1>Imported Atomic Migration</h1>
+      <p>Immutable legacy source → physical atomic cards → human-confirmed semantic promotion → preserved provenance</p>
+    </div>
+    <div class="header-actions">
+      <select id="runProfileSelect" class="header-select" aria-label="Run profile"></select>
+      <button id="runButton" class="button primary">Run Selected Profile</button>
+      <select id="discoveryProfileSelect" class="header-select" aria-label="TRF discovery profile"></select>
+      <button id="scanResultsButton" class="button secondary">Scan TRFs</button>
+      <button id="migrationButton" class="button primary">Migration Workspace</button>
+      <button id="configButton" class="button secondary">Configuration Registry</button>
+      <button id="resetButton" class="button secondary">Reset Intent</button>
+    </div>
+  </header>
+
+  <section id="statusBar" class="status-bar"></section>
+  <section id="syncBanner" class="sync-banner"></section>
+  <section id="migrationTaskBar" class="migration-task-bar" hidden></section>
+
+  <main id="authoringWorkspace" class="workspace-grid">
+    <aside class="panel navigation-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="section-label">PROCEDURE</span>
+          <h2>Card Timeline</h2>
+        </div>
+        <div class="row-actions"><button id="extractProcedureButton" class="button primary small">Extract Selected</button><button id="undoProcedureButton" class="button secondary small">Undo</button></div>
+      </div>
+      <div id="timeline" class="timeline"></div>
+      <div class="panel-subsection"><span class="section-label">REUSABLE PROCEDURES</span><div id="procedureLibrary" class="procedure-library"></div></div>
+      <div class="panel-subsection">
+        <span class="section-label">PACKAGES</span>
+        <div id="packageList" class="package-list"></div>
+      </div>
+    </aside>
+
+    <section class="main-column">
+      <section class="panel display-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-label">SYNTHETIC PLATFORM MODEL</span>
+            <h2 id="displayHeading">Display Alpha</h2>
+          </div>
+          <div id="stateSummary" class="state-summary"></div>
+        </div>
+        <div id="displayTabs" class="display-tabs"></div>
+        <div id="displayPhaseControls" class="display-phase-controls"></div>
+        <div id="syntheticDisplay" class="synthetic-display-wrap"></div>
+        <div id="platformStateGrid" class="platform-state-grid"></div>
+        <p class="hint">Choose any configured display and inspect state before or after the selected card. Only the selected card’s source display is authorable; other and passive displays remain truthful read-only projections.</p>
+      </section>
+
+      <section class="panel editor-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-label">SELECTED CARD</span>
+            <h2 id="cardEditorHeading">Card Editor</h2>
+          </div>
+        </div>
+        <div id="cardEditor"></div>
+      </section>
+
+      <section class="panel diagnostics-panel">
+        <div class="panel-heading compact">
+          <div>
+            <span class="section-label">VALIDATION</span>
+            <h2>Findings</h2>
+          </div>
+        </div>
+        <div id="diagnostics"></div>
+      </section>
+    </section>
+
+    <aside class="panel inspector-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="section-label">TRANSLATION INSPECTOR</span>
+          <h2>Transparent by Design</h2>
+        </div>
+      </div>
+      <div id="inspectorTabs" class="tabs"></div>
+      <div id="inspectorContent" class="inspector-content"></div>
+    </aside>
+  </main>
+
+  <section class="panel run-center-panel">
+    <div class="panel-heading">
+      <div><span class="section-label">RUN CENTER</span><h2>Execution &amp; Result Intake</h2></div>
+      <div class="run-center-legend"><span class="status-chip valid">FULL VECTOR RESULT</span><span class="status-chip warning">PHYSICAL-ONLY TRF REPORT</span></div>
+    </div>
+    <div id="runCenter" class="run-center-grid"></div>
+  </section>
+
+
+  <section id="migrationWorkspace" class="panel migration-panel" hidden>
+    <div class="panel-heading">
+      <div><span class="section-label">LEGACY MIGRATION</span><h2>Imported Atomic Workspace</h2></div>
+      <div class="row-actions"><button id="buildCandidateButton" class="button primary small">Create Candidate Interaction</button><button id="undoPromotionButton" class="button secondary small">Undo Promotion</button><button id="closeMigration" class="button secondary small">Close</button></div>
+    </div>
+    <div class="migration-import-bar">
+      <div class="field"><label for="legacyFilename">Legacy inbox file</label><input id="legacyFilename" value="demo-legacy-procedure.xml"></div>
+      <div class="field"><label for="legacyAdapter">Import adapter</label><select id="legacyAdapter"><option value="mocklegacy">MockLegacy XML</option></select></div>
+      <button id="importLegacyButton" class="button primary">Import Immutable Source</button>
+    </div>
+    <div id="migrationSummary" class="migration-summary"></div>
+    <div id="migrationContent" class="migration-content"></div>
+  </section>
+
+  <section id="configurationRegistry" class="panel configuration-panel" hidden>
+    <div class="panel-heading">
+      <div><span class="section-label">CONFIGURATION REGISTRY</span><h2>Versioned Packages</h2></div>
+      <div class="row-actions"><button id="reloadConfiguration" class="button secondary small">Reload From Disk</button><button id="resetConfiguration" class="button danger small">Restore Baseline</button><button id="closeConfiguration" class="button secondary small">Close</button></div>
+    </div>
+    <div id="configurationSummary" class="configuration-summary"></div>
+    <div class="configuration-workspace">
+      <div id="configurationPackages" class="configuration-packages"></div>
+      <div id="configurationEditor" class="configuration-editor"></div>
+    </div>
+  </section>
+
+
+  <div id="extractModal" class="modal-backdrop" hidden>
+    <section class="patch-modal" role="dialog" aria-modal="true">
+      <div class="panel-heading"><div><span class="section-label">SAFE TIMELINE REFACTORING</span><h2>Extract Reusable Procedure</h2></div><button id="cancelExtract" class="button secondary small">Cancel</button></div>
+      <div class="form-grid">
+        <div class="field"><label>Procedure name</label><input id="procedureName" value="Status Details Cycle"></div>
+        <div class="field"><label>Stable procedure ID</label><input id="procedureId" value="procedure-status-details-cycle"></div>
+        <div class="field"><label>Pinned revision</label><input id="procedureRevision" value="1.0.0"></div>
+        <div class="field"><label>Refactor behavior</label><select id="procedureMode"><option value="replace_with_call">Create linked procedure and replace selection with Call Card</option><option value="copy_pattern">Create reusable copy and leave cards in place</option></select></div>
+      </div>
+      <div class="modal-actions"><button id="confirmExtract" class="button primary">Extract Procedure</button></div>
+    </section>
+  </div>
+
+
+  <div id="candidateModal" class="modal-backdrop" hidden>
+    <section class="patch-modal migration-candidate-modal" role="dialog" aria-modal="true">
+      <div class="panel-heading"><div><span class="section-label">HUMAN CONFIRMATION REQUIRED</span><h2>Promote Candidate Interaction</h2></div><button id="cancelCandidate" class="button secondary small">Cancel</button></div>
+      <div class="form-grid"><div class="field"><label for="candidateName">Native interaction name</label><input id="candidateName"></div></div>
+      <div id="candidateOperations" class="candidate-operations"></div>
+      <div class="migration-compare-grid"><div><span class="section-label">ORIGINAL PHYSICAL SOURCE</span><pre id="candidateOriginal"></pre></div><div><span class="section-label">PROPOSED NATIVE OPERATIONS</span><pre id="candidateSemantic"></pre></div></div>
+      <div class="modal-actions"><button id="confirmPromotion" class="button primary">Confirm &amp; Promote to Native Intent</button></div>
+    </section>
+  </div>
+
+  <div id="patchModal" class="modal-backdrop" hidden>
+    <section class="patch-modal" role="dialog" aria-modal="true" aria-labelledby="patchModalTitle">
+      <div class="panel-heading">
+        <div><span class="section-label">FOCUSED SOURCE PATCH</span><h2 id="patchModalTitle">Review before applying</h2></div>
+        <button id="cancelPatch" class="button secondary small">Cancel</button>
+      </div>
+      <div id="patchPreviewContent" class="patch-preview-content"></div>
+      <div class="modal-actions"><button id="applyPatchPreview" class="button primary">Apply Atomic Patch Set</button></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<MOCK_TRF>
+  <RUN_ID>legacy-run-fail-002</RUN_ID>
+  <TEST_NAME>Legacy Status Verification</TEST_NAME>
+  <OVERALL_STATUS>MISMATCH</OVERALL_STATUS>
+  <STARTED_AT>2026-07-17T14:05:00Z</STARTED_AT>
+  <DURATION_MS>1075</DURATION_MS>
+  <MESSAGE>Standalone TRF contains a failed physical verification.</MESSAGE>
+  <STEPS>
+    <STEP><ID>legacy-step-a</ID><NAME>Press R1</NAME><STATUS>OK</STATUS><DURATION_MS>91</DURATION_MS><MESSAGE>Command completed.</MESSAGE></STEP>
+    <STEP><ID>legacy-step-b</ID><NAME>Verify STATUS</NAME><STATUS>MISMATCH</STATUS><DURATION_MS>128</DURATION_MS><MESSAGE>Expected STATUS was not reported.</MESSAGE></STEP>
+  </STEPS>
+</MOCK_TRF>

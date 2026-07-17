@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LEGACY_PROCEDURE>
+  <TEST_ID>legacy-status-cycle-001</TEST_ID>
+  <TEST_NAME>Legacy Status Cycle</TEST_NAME>
+  <PLATFORM>demojet@1.1.0</PLATFORM>
+  <STEPS>
+    <COMMENT_STEP>
+      <STEP_ID>S001</STEP_ID>
+      <TEXT>Open the Status page and verify the destination.</TEXT>
+      <LEGACY_FORMAT_HINT>section-start</LEGACY_FORMAT_HINT>
+    </COMMENT_STEP>
+    <COMMAND_STEP>
+      <STEP_ID>S002</STEP_ID>
+      <DISPLAY_ID>display.alpha</DISPLAY_ID>
+      <SOURCE_SCREEN>main</SOURCE_SCREEN>
+      <CONTROL>R1</CONTROL>
+      <LEGACY_RETRY_COUNT>2</LEGACY_RETRY_COUNT>
+    </COMMAND_STEP>
+    <DELAY_STEP>
+      <STEP_ID>S003</STEP_ID>
+      <DURATION_MS>2000</DURATION_MS>
+      <REASON>Allow Status to stabilize.</REASON>
+    </DELAY_STEP>
+    <ASSERT_STEP>
+      <STEP_ID>S004</STEP_ID>
+      <DISPLAY_ID>display.alpha</DISPLAY_ID>
+      <ELEMENT>page_title</ELEMENT>
+      <OPERATOR>equals</OPERATOR>
+      <EXPECTED>STATUS</EXPECTED>
+    </ASSERT_STEP>
+    <COMMAND_UNTIL_STEP>
+      <STEP_ID>S005</STEP_ID>
+      <COMMAND_STEP>
+        <STEP_ID>S005-CMD</STEP_ID>
+        <DISPLAY_ID>display.alpha</DISPLAY_ID>
+        <SOURCE_SCREEN>status</SOURCE_SCREEN>
+        <CONTROL>R2</CONTROL>
+      </COMMAND_STEP>
+      <ASSERT_STEP>
+        <STEP_ID>S005-ASSERT</STEP_ID>
+        <DISPLAY_ID>display.alpha</DISPLAY_ID>
+        <ELEMENT>page_title</ELEMENT>
+        <OPERATOR>equals</OPERATOR>
+        <EXPECTED>DETAILS</EXPECTED>
+      </ASSERT_STEP>
+      <LEGACY_COMPOSITE_MODE>UNTIL_MATCH</LEGACY_COMPOSITE_MODE>
+    </COMMAND_UNTIL_STEP>
+  </STEPS>
+</LEGACY_PROCEDURE>

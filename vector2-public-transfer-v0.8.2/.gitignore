@@ -1,0 +1,21 @@
+# Build output
+/dist/
+*.exe
+vector2
+
+# Operational state and evidence
+/vector2_workspace/
+/work-overlay/*
+!/work-overlay/README.md
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Real/local package experiments must not be committed
+/assets/configs-private/
+/assets/work-packages/

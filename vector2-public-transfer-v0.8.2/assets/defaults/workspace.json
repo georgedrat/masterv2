@@ -1,0 +1,6 @@
+{
+  "intent_file": "display-status-check.v2i",
+  "adapter_id": "mockxml",
+  "run_profile_id": "mock-local-failure",
+  "discovery_profile_id": "mock-trf-inbox"
+}

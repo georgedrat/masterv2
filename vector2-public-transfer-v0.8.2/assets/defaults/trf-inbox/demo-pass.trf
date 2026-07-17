@@ -1,0 +1,12 @@
+<MOCK_TRF>
+  <RUN_ID>legacy-run-pass-001</RUN_ID>
+  <TEST_NAME>Legacy Display Smoke</TEST_NAME>
+  <OVERALL_STATUS>OK</OVERALL_STATUS>
+  <STARTED_AT>2026-07-17T14:00:00Z</STARTED_AT>
+  <DURATION_MS>842</DURATION_MS>
+  <MESSAGE>Standalone TRF discovered outside a Vector run.</MESSAGE>
+  <STEPS>
+    <STEP><ID>legacy-step-1</ID><NAME>Press R1</NAME><STATUS>OK</STATUS><DURATION_MS>82</DURATION_MS><MESSAGE>Command completed.</MESSAGE></STEP>
+    <STEP><ID>legacy-step-2</ID><NAME>Verify STATUS</NAME><STATUS>OK</STATUS><DURATION_MS>110</DURATION_MS><MESSAGE>Verification matched.</MESSAGE></STEP>
+  </STEPS>
+</MOCK_TRF>

@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "engine_api": "vector-config/v1",
+  "packages": [
+    {
+      "id": "core-operations",
+      "type": "operation_catalog",
+      "version": "1.0.0",
+      "schema_version": "1.0",
+      "status": "approved",
+      "entry": "operations/core-operations.json",
+      "dependencies": [],
+      "compatibility": {
+        "engine_api": "vector-config/v1"
+      }
+    },
+    {
+      "id": "core-cards",
+      "type": "card_catalog",
+      "version": "1.1.0",
+      "schema_version": "1.0",
+      "status": "approved",
+      "entry": "cards/core-cards.json",
+      "dependencies": [
+        {
+          "id": "core-operations",
+          "version": "1.0.0"
+        }
+      ],
+      "compatibility": {
+        "engine_api": "vector-config/v1"
+      }
+    },
+    {
+      "id": "demojet",
+      "type": "platform",
+      "version": "1.1.0",
+      "schema_version": "1.0",
+      "status": "draft",
+      "entry": "platforms/demojet.json",
+      "dependencies": [],
+      "compatibility": {
+        "engine_api": "vector-config/v1"
+      }
+    },
+    {
+      "id": "mockxml",
+      "type": "adapter",
+      "version": "1.3.0",
+      "schema_version": "1.0",
+      "status": "draft",
+      "entry": "adapters/mockxml.json",
+      "dependencies": [
+        {
+          "id": "core-operations",
+          "version": "1.0.0"
+        },
+        {
+          "id": "core-cards",
+          "version": "1.1.0"
+        }
+      ],
+      "compatibility": {
+        "engine_api": "vector-config/v1"
+      }
+    },
+    {
+      "id": "mocklegacy",
+      "type": "adapter",
+      "version": "1.0.0",
+      "schema_version": "1.0",
+      "status": "draft",
+      "entry": "adapters/mocklegacy.json",
+      "dependencies": [
+        {
+          "id": "core-operations",
+          "version": "1.0.0"
+        },
+        {
+          "id": "core-cards",
+          "version": "1.1.0"
+        }
+      ],
+      "compatibility": {
+        "engine_api": "vector-config/v1"
+      }
+    },
+    {
+      "id": "core-run-profiles",
+      "type": "run_profiles",
+      "version": "1.1.0",
+      "schema_version": "1.0",
+      "status": "draft",
+      "entry": "run-profiles/core-run-profiles.json",
+      "dependencies": [
+        {
+          "id": "mockxml",
+          "version": "1.3.0"
+        },
+        {
+          "id": "mocklegacy",
+          "version": "1.0.0"
+        }
+      ],
+      "compatibility": {
+        "engine_api": "vector-config/v1"
+      }
+    }
+  ]
+}

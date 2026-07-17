@@ -1,0 +1,594 @@
+{
+  "id": "mocklegacy",
+  "version": "1.0.0",
+  "schema_version": "1.0",
+  "name": "MockLegacy XML",
+  "capabilities": [
+    "annotation",
+    "display_control",
+    "fixed_wait",
+    "display_assertion",
+    "procedure_call"
+  ],
+  "document": {
+    "root_tag": "LEGACY_PROCEDURE",
+    "field_order": [
+      "TEST_ID",
+      "TEST_NAME",
+      "PLATFORM"
+    ],
+    "fields": [
+      {
+        "target": "TEST_ID",
+        "source": "test.field.imported_test_id",
+        "default": "vector-native"
+      },
+      {
+        "target": "TEST_NAME",
+        "source": "test.name"
+      },
+      {
+        "target": "PLATFORM",
+        "source": "test.field.platform"
+      }
+    ]
+  },
+  "constructs": {
+    "interaction_container": {
+      "tag": "NATIVE_INTERACTION",
+      "field_order": [
+        "CARD_ID",
+        "CARD_NAME"
+      ],
+      "content_order": [
+        "field:CARD_ID",
+        "field:CARD_NAME",
+        "slot:operations"
+      ]
+    },
+    "comment_step": {
+      "tag": "COMMENT_STEP",
+      "field_order": [
+        "STEP_ID",
+        "TEXT"
+      ],
+      "content_order": [
+        "field:STEP_ID",
+        "field:TEXT"
+      ]
+    },
+    "command_step": {
+      "tag": "COMMAND_STEP",
+      "field_order": [
+        "STEP_ID",
+        "DISPLAY_ID",
+        "SOURCE_SCREEN",
+        "CONTROL",
+        "SEMANTIC_ACTION",
+        "EXPECTED_SCREEN"
+      ],
+      "content_order": [
+        "field:STEP_ID",
+        "field:DISPLAY_ID",
+        "field:SOURCE_SCREEN",
+        "field:CONTROL",
+        "field:SEMANTIC_ACTION",
+        "field:EXPECTED_SCREEN"
+      ]
+    },
+    "delay_step": {
+      "tag": "DELAY_STEP",
+      "field_order": [
+        "STEP_ID",
+        "DURATION_MS",
+        "REASON"
+      ],
+      "content_order": [
+        "field:STEP_ID",
+        "field:DURATION_MS",
+        "field:REASON"
+      ]
+    },
+    "assert_step": {
+      "tag": "ASSERT_STEP",
+      "field_order": [
+        "STEP_ID",
+        "DISPLAY_ID",
+        "ELEMENT",
+        "OPERATOR",
+        "EXPECTED"
+      ],
+      "content_order": [
+        "field:STEP_ID",
+        "field:DISPLAY_ID",
+        "field:ELEMENT",
+        "field:OPERATOR",
+        "field:EXPECTED"
+      ]
+    },
+    "command_until_step": {
+      "tag": "COMMAND_UNTIL_STEP",
+      "field_order": [
+        "STEP_ID",
+        "SOURCE_TAG"
+      ],
+      "content_order": [
+        "field:STEP_ID",
+        "slot:operations",
+        "field:SOURCE_TAG"
+      ]
+    },
+    "call_container": {
+      "tag": "PROCEDURE_CALL",
+      "field_order": [
+        "CALL_ID",
+        "PROCEDURE_ID",
+        "REVISION",
+        "INVOCATION_ID"
+      ],
+      "content_order": [
+        "field:CALL_ID",
+        "field:PROCEDURE_ID",
+        "field:REVISION",
+        "field:INVOCATION_ID",
+        "slot:cards"
+      ]
+    }
+  },
+  "operation_mappings": [
+    {
+      "operation_kind": "annotation",
+      "construct_type": "comment_step",
+      "fields": [
+        {
+          "target": "STEP_ID",
+          "source": "field.physical_step_id",
+          "default": "generated-comment"
+        },
+        {
+          "target": "TEXT",
+          "source": "field.content"
+        }
+      ]
+    },
+    {
+      "operation_kind": "display_control",
+      "construct_type": "command_step",
+      "fields": [
+        {
+          "target": "STEP_ID",
+          "source": "field.physical_step_id",
+          "default": "generated-command"
+        },
+        {
+          "target": "DISPLAY_ID",
+          "source": "field.display"
+        },
+        {
+          "target": "SOURCE_SCREEN",
+          "source": "field.screen"
+        },
+        {
+          "target": "CONTROL",
+          "source": "field.control"
+        },
+        {
+          "target": "SEMANTIC_ACTION",
+          "source": "binding.semantic_action"
+        },
+        {
+          "target": "EXPECTED_SCREEN",
+          "source": "binding.transition"
+        }
+      ]
+    },
+    {
+      "operation_kind": "fixed_wait",
+      "construct_type": "delay_step",
+      "fields": [
+        {
+          "target": "STEP_ID",
+          "source": "field.physical_step_id",
+          "default": "generated-delay"
+        },
+        {
+          "target": "DURATION_MS",
+          "source": "field.duration_ms"
+        },
+        {
+          "target": "REASON",
+          "source": "field.reason",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "operation_kind": "display_assertion",
+      "construct_type": "assert_step",
+      "fields": [
+        {
+          "target": "STEP_ID",
+          "source": "field.physical_step_id",
+          "default": "generated-assert"
+        },
+        {
+          "target": "DISPLAY_ID",
+          "source": "field.display"
+        },
+        {
+          "target": "ELEMENT",
+          "source": "field.element"
+        },
+        {
+          "target": "OPERATOR",
+          "source": "field.operator"
+        },
+        {
+          "target": "EXPECTED",
+          "source": "field.expected"
+        }
+      ]
+    }
+  ],
+  "card_wrapper_mappings": {
+    "display_interaction": {
+      "construct_type": "interaction_container",
+      "fields": [
+        {
+          "target": "CARD_ID",
+          "source": "card.id"
+        },
+        {
+          "target": "CARD_NAME",
+          "source": "card.name"
+        }
+      ],
+      "default_slot": "operations"
+    },
+    "imported_composite": {
+      "construct_type": "command_until_step",
+      "fields": [
+        {
+          "target": "STEP_ID",
+          "source": "card.field.physical_step_id"
+        },
+        {
+          "target": "SOURCE_TAG",
+          "source": "card.field.physical_tag"
+        }
+      ],
+      "default_slot": "operations"
+    },
+    "call": {
+      "construct_type": "call_container",
+      "fields": [
+        {
+          "target": "CALL_ID",
+          "source": "card.id"
+        },
+        {
+          "target": "PROCEDURE_ID",
+          "source": "card.field.procedure"
+        },
+        {
+          "target": "REVISION",
+          "source": "card.field.revision"
+        },
+        {
+          "target": "INVOCATION_ID",
+          "source": "card.field.invocation"
+        }
+      ],
+      "default_slot": "cards"
+    }
+  },
+  "results": {
+    "collection": "steps",
+    "id_field": "target_id",
+    "status_field": "tool_status",
+    "duration_field": "duration_ms",
+    "message_field": "message",
+    "status_map": {
+      "OK": "PASS",
+      "MISMATCH": "FAIL",
+      "NOT_EXECUTED": "NOT_RUN",
+      "TIME_LIMIT": "TIMEOUT",
+      "TOOL_ERROR": "ERROR",
+      "REVIEW_REQUIRED": "REVIEW"
+    }
+  },
+  "fake_execution": {
+    "default_status": "OK",
+    "default_message": "Legacy executor reported success.",
+    "duration_by_kind": {
+      "annotation": 10,
+      "display_control": 75,
+      "fixed_wait": 0,
+      "display_assertion": 95
+    },
+    "assertion_sequence": [
+      {
+        "status": "OK",
+        "message": "Legacy assertion matched.",
+        "duration_ms": 95
+      }
+    ],
+    "assertion_stop_statuses": [
+      "MISMATCH",
+      "TIME_LIMIT",
+      "TOOL_ERROR"
+    ],
+    "blocked_assertion": {
+      "status": "NOT_EXECUTED",
+      "message": "Blocked by prior evidence.",
+      "duration_ms": 0
+    },
+    "scenarios": {
+      "all_pass": {
+        "default_status": "OK",
+        "default_message": "Legacy executor reported success.",
+        "duration_by_kind": {
+          "annotation": 10,
+          "display_control": 75,
+          "fixed_wait": 0,
+          "display_assertion": 95
+        },
+        "assertion_sequence": [
+          {
+            "status": "OK",
+            "message": "Legacy assertion matched.",
+            "duration_ms": 95
+          },
+          {
+            "status": "OK",
+            "message": "Composite assertion matched.",
+            "duration_ms": 92
+          }
+        ],
+        "assertion_stop_statuses": [
+          "MISMATCH",
+          "TIME_LIMIT",
+          "TOOL_ERROR"
+        ],
+        "blocked_assertion": {
+          "status": "NOT_EXECUTED",
+          "message": "Blocked by prior evidence.",
+          "duration_ms": 0
+        }
+      },
+      "destination_failure": {
+        "default_status": "OK",
+        "default_message": "Legacy executor reported success.",
+        "duration_by_kind": {
+          "annotation": 10,
+          "display_control": 75,
+          "fixed_wait": 0,
+          "display_assertion": 95
+        },
+        "assertion_sequence": [
+          {
+            "status": "MISMATCH",
+            "message": "Legacy destination assertion failed.",
+            "duration_ms": 95
+          }
+        ],
+        "assertion_stop_statuses": [
+          "MISMATCH"
+        ],
+        "blocked_assertion": {
+          "status": "NOT_EXECUTED",
+          "message": "Blocked by prior failure.",
+          "duration_ms": 0
+        }
+      }
+    }
+  },
+  "external_results": {},
+  "import": {
+    "format": "xml",
+    "root_tag": "LEGACY_PROCEDURE",
+    "step_container": "STEPS",
+    "test": {
+      "id_path": "TEST_ID",
+      "name_path": "TEST_NAME",
+      "platform_path": "PLATFORM",
+      "default_id": "legacy-import",
+      "default_name": "Imported Legacy Procedure",
+      "platform": "demojet@1.1.0"
+    },
+    "initial_states": [
+      {
+        "display": "display.alpha",
+        "screen": "main",
+        "knowledge": "assumed"
+      },
+      {
+        "display": "display.beta",
+        "screen": "overview",
+        "knowledge": "assumed"
+      },
+      {
+        "display": "display.gamma",
+        "screen": "normal",
+        "knowledge": "assumed"
+      }
+    ],
+    "step_mappings": [
+      {
+        "tag": "COMMENT_STEP",
+        "card_type": "imported_atomic",
+        "name": "Imported Comment",
+        "id_path": "STEP_ID",
+        "operations": [
+          {
+            "node_path": ".",
+            "kind": "annotation",
+            "role": "rationale",
+            "fields": [
+              {
+                "target": "physical_step_id",
+                "path": "STEP_ID"
+              },
+              {
+                "target": "content",
+                "path": "TEXT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "COMMAND_STEP",
+        "card_type": "imported_atomic",
+        "name": "Imported Display Command",
+        "id_path": "STEP_ID",
+        "operations": [
+          {
+            "node_path": ".",
+            "kind": "display_control",
+            "role": "primary_action",
+            "fields": [
+              {
+                "target": "physical_step_id",
+                "path": "STEP_ID"
+              },
+              {
+                "target": "display",
+                "path": "DISPLAY_ID"
+              },
+              {
+                "target": "screen",
+                "path": "SOURCE_SCREEN"
+              },
+              {
+                "target": "control",
+                "path": "CONTROL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "DELAY_STEP",
+        "card_type": "imported_atomic",
+        "name": "Imported Delay",
+        "id_path": "STEP_ID",
+        "operations": [
+          {
+            "node_path": ".",
+            "kind": "fixed_wait",
+            "role": "after_action",
+            "fields": [
+              {
+                "target": "physical_step_id",
+                "path": "STEP_ID"
+              },
+              {
+                "target": "duration_ms",
+                "path": "DURATION_MS"
+              },
+              {
+                "target": "reason",
+                "path": "REASON"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ASSERT_STEP",
+        "card_type": "imported_atomic",
+        "name": "Imported Assertion",
+        "id_path": "STEP_ID",
+        "operations": [
+          {
+            "node_path": ".",
+            "kind": "display_assertion",
+            "role": "expected_transition",
+            "fields": [
+              {
+                "target": "physical_step_id",
+                "path": "STEP_ID"
+              },
+              {
+                "target": "display",
+                "path": "DISPLAY_ID"
+              },
+              {
+                "target": "element",
+                "path": "ELEMENT"
+              },
+              {
+                "target": "operator",
+                "path": "OPERATOR"
+              },
+              {
+                "target": "expected",
+                "path": "EXPECTED"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "COMMAND_UNTIL_STEP",
+        "card_type": "imported_composite",
+        "name": "Imported Command Until",
+        "id_path": "STEP_ID",
+        "composite": true,
+        "operations": [
+          {
+            "node_path": "COMMAND_STEP",
+            "kind": "display_control",
+            "role": "primary_action",
+            "fields": [
+              {
+                "target": "physical_step_id",
+                "path": "STEP_ID"
+              },
+              {
+                "target": "display",
+                "path": "DISPLAY_ID"
+              },
+              {
+                "target": "screen",
+                "path": "SOURCE_SCREEN"
+              },
+              {
+                "target": "control",
+                "path": "CONTROL"
+              }
+            ]
+          },
+          {
+            "node_path": "ASSERT_STEP",
+            "kind": "display_assertion",
+            "role": "expected_transition",
+            "fields": [
+              {
+                "target": "physical_step_id",
+                "path": "STEP_ID"
+              },
+              {
+                "target": "display",
+                "path": "DISPLAY_ID"
+              },
+              {
+                "target": "element",
+                "path": "ELEMENT"
+              },
+              {
+                "target": "operator",
+                "path": "OPERATOR"
+              },
+              {
+                "target": "expected",
+                "path": "EXPECTED"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
